@@ -1,0 +1,164 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,top=22mm,bottom=22mm,left=24mm,right=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,tikz}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue!45!black]{hyperref}
+\definecolor{ink}{HTML}{203645}
+\definecolor{pa}{HTML}{F3BE6D}
+\definecolor{pb}{HTML}{A7D0D1}
+\definecolor{pc}{HTML}{C1B0D5}
+\definecolor{pd}{HTML}{AFCB91}
+\definecolor{pe}{HTML}{E9A399}
+\definecolor{pf}{HTML}{97BCD8}
+\hypersetup{pdftitle={Two triangles at dissection distance six},pdfauthor={Yusuke Saito}}
+\newtheorem{theorem}{Theorem}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\area}{\operatorname{area}}
+\newcommand{\srca}{(1,0)--(0,1/3)--(0,1/4)--cycle}
+\newcommand{\srcb}{(0,2/3)--(1/2,1/2)--(1/3,2/3)--(0,3/4)--cycle}
+\newcommand{\srcc}{(1/2,1/2)--(0,2/3)--(0,1/2)--(2/3,1/3)--cycle}
+\newcommand{\srcd}{(0,1/3)--(1,0)--(2/3,1/3)--(0,1/2)--cycle}
+\newcommand{\srce}{(0,1)--(0,3/4)--(1/3,2/3)--cycle}
+\newcommand{\srcf}{(0,0)--(1,0)--(0,1/4)--cycle}
+\newcommand{\drawpiece}[4]{\path[part,fill=#1] #2;\node[num] at #3 {#4};}
+\newcommand{\piecea}{\drawpiece{pa}{\srca}{(.12,.256)}{1}}
+\newcommand{\pieceb}{\drawpiece{pb}{\srcb}{(.13,.667)}{2}}
+\newcommand{\piecec}{\drawpiece{pc}{\srcc}{(.20,.522)}{3}}
+\newcommand{\pieced}{\drawpiece{pd}{\srcd}{(.23,.328)}{4}}
+\newcommand{\piecee}{\drawpiece{pe}{\srce}{(.085,.805)}{5}}
+\newcommand{\piecef}{\drawpiece{pf}{\srcf}{(.25,.087)}{6}}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{1em}
+\tikzset{part/.style={draw=ink,line width=.55pt,line join=round},lbl/.style={font=\footnotesize,inner sep=1pt},num/.style={font=\scriptsize\bfseries,inner sep=0pt}}
+\begin{document}
+\begin{center}
+ {\LARGE\bfseries Two triangles at dissection distance six\par}
+ \vspace{7pt}
+ {\large Yusuke Saito\par}
+ \vspace{3pt}
+ 3 December 2026
+\end{center}
+
+\begin{abstract}
+We give two equal-area triangles that require exactly six pieces to cut and reassemble one into the other. Five straight cuts divide the source into three triangles and three quadrilaterals. Each piece moves by a translation or a half-turn. To exclude five pieces, we compare the images of two nested strips of the source. Three pieces would have to carry material from the narrower strip to the thickest part of the target, where they then lack room for the material from the wider strip.
+\end{abstract}
+
+\section{The triangle pair}
+The \emph{dissection distance} $d(S,T)$ of two equal-area polygons is the smallest number of polygonal pieces that tile $S$ and that also tile $T$ after separate Euclidean isometries. The pieces have disjoint interiors and may share boundaries. Reflections are allowed.
+
+In 2020 Nandakumar R. asked for pairs of triangles with a prescribed minimum number of pieces~\cite{MO}. Examples with minima four and five appear in earlier notes~\cite{four,five}. Here the minimum is six.
+
+\begin{theorem}\label{thm}
+Let $h=1/2000$ and put
+\[
+ S=\conv\{(0,0),(1,0),(0,h)\},\qquad
+ T=\conv\{(0,0),(3,-h),(4,-h)\}.
+\]
+Then $d(S,T)=6$.
+\end{theorem}
+Both triangles have area $h/2$. Multiplying by 2000 gives the integer-coordinate pair
+\[
+ (0,0),(2000,0),(0,1)\quad\text{and}\quad
+ (0,0),(6000,-1),(8000,-1).
+\]
+The source has a right angle at the origin. The target is oblique and has its thickest vertical section at $x=3$ in the unscaled coordinates of the theorem.
+
+\begin{center}
+\begin{tikzpicture}[x=2.60cm,y=3.50cm]
+\piecea\pieceb\piecec\pieced\piecee\piecef
+\node[lbl,above] at (0,1) {$(0,1)$};
+\node[lbl,below] at (0,0) {$(0,0)$};
+\node[lbl,below] at (1,0) {$(1,0)$};
+\begin{scope}[shift={(1.62,.97)}]
+ \begin{scope}[shift={(1,0)},scale=-1]\piecea\end{scope}
+ \begin{scope}[shift={(1,-1)}]\pieceb\end{scope}
+ \begin{scope}[shift={(2,0)},scale=-1]\piecec\end{scope}
+ \begin{scope}[shift={(2,-1)}]\pieced\end{scope}
+ \begin{scope}[shift={(3,0)},scale=-1]\piecee\end{scope}
+ \begin{scope}[shift={(3,-1)}]\piecef\end{scope}
+ \node[lbl,above] at (0,0) {$(0,0)$};
+ \node[lbl,below] at (3,-1) {$(3,-1)$};
+ \node[lbl,below] at (4,-1) {$(4,-1)$};
+\end{scope}
+\end{tikzpicture}
+
+\small\textbf{Figure 1.} The six pieces in the source (left) and the target (right). The labels use $(x,v)=(x,y/h)$ and the drawing exaggerates vertical distances.
+\end{center}
+
+\newpage
+\section{Six pieces suffice}
+Write $z=(x,v)$ with $v=y/h$. The following table gives the source polygons in cyclic vertex order and their maps into the target. The final column gives physical area divided by $h$.
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.6}\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}cllc@{}}
+\hline
+Piece & Vertices in $(x,v)$ & Map & $\area/h$\\
+\hline
+1 & $(1,0),(0,\tfrac13),(0,\tfrac14)$ & $-z+(1,0)$ & $1/24$\\
+2 & $(0,\tfrac23),(\tfrac12,\tfrac12),(\tfrac13,\tfrac23),(0,\tfrac34)$ & $z+(1,-1)$ & $1/24$\\
+3 & $(\tfrac12,\tfrac12),(0,\tfrac23),(0,\tfrac12),(\tfrac23,\tfrac13)$ & $-z+(2,0)$ & $1/12$\\
+4 & $(0,\tfrac13),(1,0),(\tfrac23,\tfrac13),(0,\tfrac12)$ & $z+(2,-1)$ & $1/6$\\
+5 & $(0,1),(0,\tfrac34),(\tfrac13,\tfrac23)$ & $-z+(3,0)$ & $1/24$\\
+6 & $(0,0),(1,0),(0,\tfrac14)$ & $z+(3,-1)$ & $1/8$\\
+\hline
+\end{tabular}
+\end{center}
+
+To cut $S$, mark the five heights $1/4,1/3,1/2,2/3,3/4$ on its vertical leg in the $(x,v)$ drawing. From the first two marks draw segments to $(1,0)$. Connect the remaining three, in order, to $(2/3,1/3),(1/2,1/2),(1/3,2/3)$ on the hypotenuse. These five cuts divide the source into the six polygons of the table. In the target, slice at $x=1,2,3$. Within the second and third columns, slice along $x+v=1$ and $x+v=2$, respectively. The resulting regions are exactly the images of the six rows, as can be checked by substituting their vertices. In physical coordinates the maps still have linear part $I$ or $-I$, so they are translations and half-turns. This proves $d(S,T)\le6$.
+
+\section{What a five-piece dissection would imply}
+Suppose at most five pieces suffice. Subdivision gives an assembly with exactly five. Write $Q_i=g_i(P_i)$ for the matched target and source pieces, sorted by increasing minimum horizontal coordinate of $Q_i$. Each $Q_i$ has diameter at most $D=\sqrt{1+h^2}<1.00001$. Since the projections cover $[0,4]$, the first piece starts at zero and ends at or before $D$. The second starts at or before $D$ (otherwise there is a gap), and ends at or before $2D$.
+
+The length of a vertical section of $T$, divided by $h$, is
+\[
+ f(x)=\min\left\{\frac{x}{12},\frac{4-x}{4}\right\},\qquad 0\le x\le4.
+\]
+Indeed, the upper edge is $y=-hx/4$, and the lower edge is $y=-hx/3$ up to $x=3$, then $y=-h$. Thus any subset of $T$ with horizontal span at most $w$ and with $f(x)\le H$ on its projection has area at most $whH$, by integration over vertical sections. For the first two pieces $f$ is bounded by $D/12$ and $2D/12$, respectively. For every piece, $f\le1/4$.
+
+\newpage
+\section{Two nested source strips}
+Let $S_t=S\cap\{0\le x\le t\}$. Its area is $h(t-t^2/2)$ and its diameter is at most $\sqrt{t^2+h^2}$.
+
+\medskip\noindent\textbf{The narrower strip.}
+Set $s=0.01$. Then $\area(S_s)=0.00995h$ and $\operatorname{diam}(S_s)<0.01002$. For each $i$, let $H_i$ be the maximum of $f$ over the horizontal projection of $g_i(P_i\cap S_s)$, setting $H_i=0$ if this portion is empty. By the section estimate,
+\[
+ 0.00995h=\area(S_s)\le 0.01002h\sum_{i=1}^{5} H_i .
+\]
+The bounds of Section~3 give $H_1+H_2\le D/4$ and $H_i\le1/4$ for all $i$. For \emph{each} of $i=3,4,5$ it follows that
+\[
+ H_i\ge \frac{0.00995}{0.01002}-\frac D4-\frac12>0.243.
+\]
+Each of the last three pieces must carry a point of $S_s$ to a target abscissa where $f(x)>0.243$. The formula for $f$ puts every such abscissa in $(2.916,3.028)$.
+
+\medskip\noindent\textbf{The wider strip.}
+For $b=1/4$ we have $\area(S_b)=7h/32$ and $\operatorname{diam}(S_b)<0.251$. As $S_s\subset S_b$, the three portions $g_i(P_i\cap S_b)$ with $i=3,4,5$ all lie above the interval
+\[
+              (2.916-0.251,\ 3.028+0.251).
+\]
+Its width is $0.614$. Since these portions have disjoint interiors and $f\le1/4$, their \emph{combined} area is at most $0.614h/4$. The first two portions each have span less than $0.251$, so their combined area is at most $0.251h(D/12+2D/12)=0.251hD/4$. Thus
+\[
+ \frac{\area(S_b)}{h}\le\frac{0.614}{4}+\frac{0.251D}{4}
+ < 0.216251 < 0.21875=\frac7{32}.
+\]
+The contradiction proves $d(S,T)\ge6$. Together with the construction this proves Theorem~\ref{thm}.\hfill$\square$
+
+\begin{center}
+\begin{tikzpicture}[x=2.3cm,y=3.0cm]
+ \fill[ink!6] (0,0)--(3,.25)--(4,0)--cycle;
+ \fill[pd] (2.665,0)--(2.665,{2.665/12})--(3,.25)--(3.279,{(4-3.279)/4})--(3.279,0)--cycle;
+ \fill[pb] (2.916,0)--(2.916,.243)--(3,.25)--(3.028,.243)--(3.028,0)--cycle;
+ \draw[ink] (0,0)--(3,.25)--(4,0)--cycle;
+ \node[lbl,above] at (3,.25) {$f(3)=1/4$};
+ \foreach \x in {0,1,2,3,4}{\draw[ink] (\x,0)--(\x,-.025);\node[lbl,below] at (\x,-.03) {$\x$};}
+\end{tikzpicture}
+
+\small\textbf{Figure 2.} Normalized target thickness $f(x)$. The darker central strip marks the allowable abscissae for the three anchor points. The wider shaded strip bounds where the three corresponding portions of $S_b$ can fit.
+\end{center}
+The estimates also hold for $0<h\le1/2000$, since all diameter bounds decrease with $h$ and the areas are proportional to $h$. This treats the prescribed minimum six. The general question for every integer $n\ge7$ remains outside this note.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{MO} Nandakumar R., \emph{On dissecting a triangle into another triangle}, MathOverflow, 19 January 2020. \href{https://mathoverflow.net/questions/350735/on-dissecting-a-triangle-into-another-triangle}{Original question and discussion}.
+\bibitem{four} Y. Saito, \emph{Two triangles at dissection distance four}, research note, 2026. \href{https://github.com/retortpasta/four-piece-triangle-dissection}{Manuscript and verification}.
+\bibitem{five} Y. Saito, \emph{Two right triangles at dissection distance five}, research note, 2026. \href{https://github.com/retortpasta/five-piece-triangle-dissection}{Manuscript and verification}.
+\end{thebibliography}
+\end{document}
